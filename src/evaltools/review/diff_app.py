@@ -20,7 +20,7 @@ class DiffApp(App):
         self.result_index = 0  # Based on results in the first directory
 
     def on_mount(self):
-        self.data_dicts = diff_directories(self.directories)
+        self.data_dicts = diff_directories(self.directories, self.changed)
         self.next_question()
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
