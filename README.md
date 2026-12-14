@@ -261,10 +261,10 @@ A modal will appear with the parameters, including any prompt override.
 
 ### Using the compare tool
 
-To compare the answers generated for each question across 2 runs, use the `compare` command with 2 paths:
+To compare the answers generated for each question across 2 runs, use the `diff` command with 2 paths:
 
 ```bash
-python -m evaltools diff example_results/baseline_1 example_results/baseline_2
+python -m evaltools diff example_results/baseline example_results/baseline2
 ```
 
 This will display each question, one at a time, with the two generated answers in scrollable panes,
@@ -277,7 +277,7 @@ Use the buttons at the bottom to navigate to the next question or quit the tool.
 You can also filter to only show questions where the value changed for a particular metric, like this:
 
 ```bash
-python -m evaltools diff example_results/baseline_1 example_results/baseline_2 --changed=has_citation
+python -m evaltools diff example_results/baseline example_results/baseline2 --changed=gpt_groundedness
 ```
 
 ## Measuring app's ability to say "I don't know"

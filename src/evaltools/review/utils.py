@@ -1,5 +1,4 @@
 import json
-import math
 import os
 from pathlib import Path
 
@@ -77,7 +76,7 @@ def diff_directories(directories: list[Path], changed: str | None = None):
         with open(directory / "eval_results.jsonl", encoding="utf-8") as f:
             data_json = [json.loads(question_json) for question_json in f.readlines()]
             data_dicts.append({question["question"]: question for question in data_json})
-    if changed:
+    if changed and len(data_dicts) >= 2:
         # filter out questions that have the same value for the given column
         for question in list(data_dicts[0].keys()):
             # if question isn't in the second directory, skip
@@ -89,7 +88,6 @@ def diff_directories(directories: list[Path], changed: str | None = None):
                 data_dicts[0].pop(question)
                 continue
             if data_dicts[0][question].get(changed) == data_dicts[1][question].get(changed):
-                if math.isclose(data_dicts[0][question].get(changed), data_dicts[1][question].get(changed)):
-                    data_dicts[0].pop(question)
-                    data_dicts[1].pop(question)
+                data_dicts[0].pop(question)
+                data_dicts[1].pop(question)
     return data_dicts
